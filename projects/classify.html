@@ -21,9 +21,21 @@
                         Nature of dataset
                     </a>
                 </li>
-                <li>Architecture</li>
-                <li>Training and validation</li>
-                <li>Limitation and Reflection</li>
+                <li>
+                    <a href='#architecture'>
+                        Architecture
+                    </a>
+                </li>
+                <li>
+                    <a href="#train">
+                        Training and validation
+                    </a>
+                </li>
+                <li>
+                    <a href="#limitation">
+                        Limitation and Reflection
+                    </a>
+                </li>
             </ol>
         </div>
 
@@ -86,7 +98,45 @@
                 same size and transform them to tensor. Finally, normalize each image to recommend from this 
                 <a href='https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html'>
                     Pytorch documentation</a> for transfer learning.
+            </p>
+            
+            <!-- augmentation code -->
+            <div class="highlight hl-python">
+                <pre>
+                <span class="c1"># setting for augmentation the images</span>
+                <span class="n">aug</span> <span class="o">=</span> <span class="n">transforms</span><span class="o">.</span><span class="n">Compose</span><span class="p">([</span>
+                    <span class="n">transforms</span><span class="o">.</span><span class="n">Resize</span><span class="p">(</span><span class="mi">256</span><span class="p">),</span>
+                    <span class="n">transforms</span><span class="o">.</span><span class="n">ToTensor</span><span class="p">(),</span>
+                    <span class="n">transforms</span><span class="o">.</span><span class="n">Normalize</span><span class="p">([</span><span class="mf">0.485</span><span class="p">,</span> <span class="mf">0.456</span><span class="p">,</span> <span class="mf">0.406</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.229</span><span class="p">,</span> <span class="mf">0.224</span><span class="p">,</span> <span class="mf">0.225</span><span class="p">])</span>
+                <span class="p">])</span>
+                </pre>
+            </div>
 
+            <!-- set up model for fine tuning -->
+            <div class="highlight hl-python">
+                <pre>
+                <span class="c1"># Using ResNet18</span>
+                <span class="n">model_ft</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">resnet18</span><span class="p">(</span><span class="n">weights</span><span class="o">=</span><span class="s1">'IMAGENET1K_V1'</span><span class="p">)</span>
+                <span class="n">num_ftrs</span> <span class="o">=</span> <span class="n">model_ft</span><span class="o">.</span><span class="n">fc</span><span class="o">.</span><span class="n">in_features</span> <span class="c1"># number of input features</span>
+                
+                <span class="c1"># switch the head to only two outputs (mountain and valley)</span>
+                <span class="n">model_ft</span><span class="o">.</span><span class="n">fc</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">num_ftrs</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="c1"># 2 outputs for horizontal and vertical</span>
+
+                <span class="n">model_ft</span> <span class="o">=</span> <span class="n">model_ft</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span> 
+                <span class="n">loss_fn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>
+
+                <span class="c1"># optimizer to update the weights and biases</span>
+                <span class="n">optimizer_ft</span> <span class="o">=</span> <span class="n">optim</span><span class="o">.</span><span class="n">SGD</span><span class="p">(</span><span class="n">model_ft</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">momentum</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+
+                <span class="c1"># reduce the learning rate for every epochs</span>
+                <span class="n">exp_lr_scheduler</span> <span class="o">=</span> <span class="n">lr_scheduler</span><span class="o">.</span><span class="n">StepLR</span><span class="p">(</span><span class="n">optimizer_ft</span><span class="p">,</span> <span class="n">step_size</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+                </pre>
+            </div>
+
+            <p>
+                One thing I learn from setting up the archtecture for fine-tuning is the effective of reduce the learning rate.
+                Have a high learning rate early on allows for fast learning and avoid the possibilities of getting stuck as the model
+                able to escape 'low-loss valley'. Whereas fixed learning will get the model stuck at some point.
             </p>
         </div>
 
@@ -95,13 +145,7 @@
         <div id="train">
             <h1>Training and Validation</h1>
             <p>
-                Let’s dive a little bit into the nature of this dataset 
-                - this will be important when we reach the limitation section (link here). 
-                This dataset contains images of mountain and valley folds at both horizontal 
-                (0 degrees) and vertical (180 degrees). In addition, these images includes 
-                various color shown in (include pictures of color below) and are taken at one 
-                lighting angle (upper left position). Finally, the width and height of one 
-                image is the same but dimension of each image can varied from 2000px to 2500px.
+                Text
             </p>
         </div>
 
@@ -110,13 +154,7 @@
         <div id="limitation">
             <h1>Limitation and Reflection</h1>
             <p>
-                Let’s dive a little bit into the nature of this dataset 
-                - this will be important when we reach the limitation section (link here). 
-                This dataset contains images of mountain and valley folds at both horizontal 
-                (0 degrees) and vertical (180 degrees). In addition, these images includes 
-                various color shown in (include pictures of color below) and are taken at one 
-                lighting angle (upper left position). Finally, the width and height of one 
-                image is the same but dimension of each image can varied from 2000px to 2500px.
+               Text
             </p>
         </div>
     </body>
