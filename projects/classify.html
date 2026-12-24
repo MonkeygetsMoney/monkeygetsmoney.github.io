@@ -96,7 +96,7 @@
                 I started with the simplest and recommended architecture which is the 18-layers. As for augmentation 
                 of the image, I decided to resize all images to 256x256 pixels since not all images are of the 
                 same size and transform them to tensor. Finally, normalize each image to recommend from this 
-                <a href='https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html'>
+                <a href='https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html' target="_blank">
                     Pytorch documentation</a> for transfer learning.
             </p>
             
@@ -143,10 +143,60 @@
         <br>
 
         <div id="train">
-            <h1>Training and Validation</h1>
+            <h1>Training and Testing</h1>
+
+            <h3>Predict without training</h3>
             <p>
-                Text
+                Before training, let's look into what the prediction and accuracy look like
             </p>
+            <pre>
+                tensor([[0.6683, 0.3317]], device='cuda:0')
+                Prediction: 0 Actual: 0
+                tensor([[0.4592, 0.5408]], device='cuda:0')
+                Prediction: 1 Actual: 1
+                tensor([[0.6024, 0.3976]], device='cuda:0')
+                Prediction: 0 Actual: 0
+                tensor([[0.5445, 0.4555]], device='cuda:0')
+                Prediction: 0 Actual: 0
+                tensor([[0.5900, 0.4100]], device='cuda:0')
+                Prediction: 0 Actual: 1
+                tensor([[0.5191, 0.4809]], device='cuda:0')
+                Prediction: 0 Actual: 1
+                tensor([[0.4943, 0.5057]], device='cuda:0')
+                Prediction: 1 Actual: 1
+                tensor([[0.5070, 0.4930]], device='cuda:0')
+                Prediction: 0 Actual: 1
+                tensor([[0.5996, 0.4004]], device='cuda:0')
+                Prediction: 0 Actual: 1
+                tensor([[0.4418, 0.5582]], device='cuda:0')
+                Prediction: 1 Actual: 1
+                Total accuracy: 60.0%
+            </pre>
+            <p>
+                The total accuracy is around 60%, which is pretty good. However, if we look closer to the confidence score,
+                we can observed that they are divide almost evenly ~50% and not very confident on either one of the guess.
+            </p>
+
+            <h3>Training and validate</h3>
+            <p>
+                Using this particular reference from <a href='https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html#training-the-model'>
+                this part</a> of the Pytorch documentation. 
+               I  was able to train the model in 10 epochs and record its loss using crossentropy loss and result in the 
+               best validate accuracy of around 98% in ~15 mins.
+            </p>
+            <pre>
+                Time trained = 925.9913885593414 secs
+                Best val acc: 0.9765
+            </pre>
+            
+            <h3>Testing</h3>
+            <p>
+                Testing with 172 images results in roughly ~90% accuracy, quite far from validate accuracy.
+                This difference can indicating overfit where the model bascially memorize the training dataset 
+            </p>
+            <pre>
+                Total accuracy: 0.8953488372093024
+            </pre>
         </div>
 
         <br>
@@ -154,8 +204,19 @@
         <div id="limitation">
             <h1>Limitation and Reflection</h1>
             <p>
-               Text
+               limitation can be divide into 2 parts: limit from the dataset and limit from that augmentation
             </p>
         </div>
+
+        <h6>
+            Last updated: December 24 2026
+        </h6>
+
+        <h6>
+            <!-- / to go back to root folder -->
+            <a href="/index.html">
+                Main page
+            </a>
+        </h6>
     </body>
 </html>
