@@ -73,7 +73,7 @@
                 Let’s dive a little bit into the nature of this dataset 
                 - this will be important when we reach the <a href='#limitation'>limitation section</a>. 
                 This dataset contains images of mountain and valley folds at both horizontal 
-                (0 degrees) and vertical (180 degrees). In addition, these images includes 
+                (0 degrees) and vertical (90 degrees). In addition, these images includes 
                 various color shown in (include pictures of color below) and are taken at one 
                 lighting angle (upper left position). Finally, the width and height of one 
                 image is the same but dimension of each image can varied from 2000px to 2500px.
@@ -83,6 +83,8 @@
                 <img alt="Origami paper with horizontal and vertical folds" src="degrees.png" width="600" height="600"/>
                 <figcaption><strong>Figure 2.</strong> Origami paper with horizontal and vertical folds</figcaption>
             </figure>
+
+            <h3>Hypothesis</h3>
         </div>
 
         <br>
@@ -204,12 +206,45 @@
         <div id="limitation">
             <h1>Limitation and Reflection</h1>
             <p>
+                This difference of accuracy between validate and testing set can be largely contributed by either 
+                the dataset of the training.
                limitation can be divide into 2 parts: limit from the dataset and limit from that augmentation
+            </p>
+
+            <h3>Limit in the dataset</h3>
+            <p>
+                Dataset consists of only 1033 images of mountain and valley folds at horizontal (0 degree) and vertical (90 degrees).
+                With only two known angles, the model may not able to generalize if given fold at angles that it haven't seen before.
+                Yet, this doesn't prove to be a major concern as the model still able to diffrentiate between mountain and valley folds 
+                at new angles (images below).
+
+                However, what does prove to be a major limitation is the lighting angle. The images in the dataset were taken at one 
+                lighting angle (upper left). When tested with new lighting angle, it wasn't able to recognize very well. In addition, 
+                the model wasn't generalize with different distances between the light are to the paper  
+            </p>
+
+            <h3>Limit in the training</h3>
+            <p>
+                Since it's my first time training a vision model, I only choose settings that make all images uniform such as resize to 256 pixels 
+                and transform images to tensor. Since all images are of the same augmentation, this posed another limitation in which the model will remember the training set rather than
+                finding features that reflected the predictions. 
+            </p>
+
+            <h3>Reflection</h3>
+            <p>
+                As this only the experiment phase of making my own dataset, I was able to learn even with fine-tune an existing model like ResNet18,
+                the model isn't able to generalize very well given a small initial conditions within the dataset. In addition, the performance also depend 
+                on the transformation (augmentation setting) of the images. 
+                Therefore, moving forward with this project, I'll continue to vary the condition of dataset, one factor at a time such as lighting, angles of folds, and augmentation of images.
+
+                Yet, some of my own questions still remains. There is infinitely as many lighting positions and folding angles that can be tweak. Would including 
+                some major lighting positions and folding angles allow the model to generalizes for infinitely many other combination of lighting and folding angles.
+                Furthermore, given multiple folds on a paper, how can the model count the number of folds and distinguish mountain and valley folds.
             </p>
         </div>
 
         <h6>
-            Last updated: December 24 2026
+            Last updated: December 25 2026
         </h6>
 
         <h6>
