@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My thoughts: Physics-informed machine learning</title>
+    </head>
+
+    <body>
+        <h1>Physics-informed machine learning by Karniadakis G. et al.</h1>
+         <div id="thoughts">
+            <h3>What I've learned from the paper</h3>
+            <p>
+                A model with a neural network can be used to find patterns within a sea of data, then, 
+                predicts based on those patterns. These predictions accruately due to the weights and biases
+                that were tune using some sort of optimizer method such as Adam, SGD, RMSProp, etc... However, this 
+                task can be trivial with solving diffrential equations.
+
+                Feed in data, a model can only recognize patterns without understanding laws and properties to apply for
+                future similar diffrential equations. Since the rate of change is proportional to the desired output, PDE 
+                loss function can be add to data loss function to tune the parameters.
+
+                This creates 2 types of hyperparameters that the model will learn from. One is how accurate it is to the data 
+                whereas the other is how accurate it is to the law of diffrential equations. Since many phenomenas in physical systems
+                can be describe using system of PDEs, the PDE loss function is the physics that the model will learn. Because the two 
+                loss functions are hyperparameters, we can set whether we want the model to learn more from the data or the physics itself. 
+                This can be beneficial due to applications in either trying to find new physics from a dataset or modeling/simulating 
+                physical phenomenas.
+            </p>
+         </div>
+
+         <br>
+         <div id="discover">
+            <p>
+                From this paper, I also discover a topics research the closely correlation between different classical numerical methods.
+                Two of notable relationships I found is residuals NN and recurrent NNs. Residuals NN can be said to be analogous to the 
+                Forward Euler method or a first-order Runge-Kutta method (RK1). A ResNet learn a residual function in which input add in 
+                every 2 blocks to learn a full mapping. This would help optimization process faster. Eventually, a full mapping and prediction
+                will be produce a full connected net. This update for the next mapping is similiar to the approximation for solutions
+                using Forward Euler method.
+            </p>
+            <pre>
+                Residual block:
+                    H(x) = F(x) + x
+                    
+                    H(x) - desired output mapping
+                    F(x) - residual function that result from Conv, 
+                           BatchNorm, and ReLU layers 
+                    x - input
+
+                Forward Euler method:
+                    given first-order initial value dy/dt = f(t, y) 
+                                               with y(t_0) = y_0
+
+                    y_n+1 = y_n + h * f(t_n, y_n) with h = 1
+            </pre>
+
+            <p>
+                Meanwhile, reccurrent neural network architecture saw its analoguous to the RK4 integration method. At each step, it takes 
+                previous hidden state (information from previous sequence) with current input that will shape the current prediction. This method
+                condenses sequence down to information that a model can understand and give context to. Similarly, RK4 method approximate the next 
+                point by using average of four slope evaluations. Each slope was compute by take in the previous slope.
+            </p>
+
+            <pre>
+                Recurrent NN:
+                    i_t-1 -> h_t-1 -> X_t-1
+                               |
+                               v
+                    i_t   ->  h_t  -> X_t
+                               |
+                               v
+                    i_t+1 -> h_t+1  -> X_t+1
+
+                    where i - input at each t
+                          h - hidden state at each t
+                          X - output at each t
+                
+                Fourth-Order Runge-Kutta (RK4):
+                    given (t_n, y_n) with each increase t_n+1 = t_n + h
+
+                    k1 = f(t_n, y_n)
+                    k2 = f(t_n + h/2, y_n + h/2 * k1)
+                    k3 = f(t_n + h/2, y_n + h/2 * k2)
+                    k4 = f(t_n + h, y_n + h * k3)
+
+                    y_n+1 = y_n + h/6 * (k1 + 2k2 + 2k3 + k4)
+
+                    where t - time
+                          y_n - current position at state n
+                          k_i - rate of change at each i
+            </pre>
+         </div>
+
+         <div id="error">
+            <p>
+                Each numerical methods comes with its own error analysis.
+                <br>
+                With my experience with this methods in this project. I come to learn that Forward Euler method has 
+                a local error of O(h^2) per step and global error of O(h) for a fixed time interval. As for RK4 method, 
+                its local error is of O(h^5) and global of O(h^4). This method shows a higher accuracy for RK4 than 
+                Forward Euler and Euler method can blow up depends on specific intervals of parameters.
+                <br>
+                Trying out these numerical methods, my question is how these error analysis can be reflected through these
+                neural network architecture that have similar structures to these methods. I think this would be pretty
+                interesting to dive further into.
+                <br>
+                In addition, I also come to found many neural network for scientific machine learning such as DeepONets, 
+                Neural Operators that serve many purposes relating modeling and simulating physical systems.
+            </p>
+         </div>
+
+         <h5>Last updated: December 26, 2026</h5>
+    </body>
+</html>
